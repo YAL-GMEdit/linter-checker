@@ -1,0 +1,4 @@
+{
+	"name": "linter-checker",
+	"scripts": ["linter-checker.js"]
+}
