@@ -5,6 +5,9 @@
 	const ProjectProperties = $gmedit["ui.project.ProjectProperties"];
 	const GmlLinter = $gmedit["parsers.linter.GmlLinter"];
 	const GmlFile = $gmedit["gml.file.GmlFile"];
+
+	const doubleClickEvent = new MouseEvent("dblclick");
+
 	//
 	let aceCommands = [];
 	let palCommands = [];
@@ -86,7 +89,13 @@
 				break;
 			}
 		}
-		next.click();
+
+		if($gmedit["ui.Preferences"].current.singleClickOpen) {
+			next.click();
+		} else {
+			next.dispatchEvent(doubleClickEvent);
+		}
+	
 		if (hasTab) setTimeout(() => {
 			GmlFile.current.save();
 		});
